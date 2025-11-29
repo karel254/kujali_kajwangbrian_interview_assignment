@@ -130,7 +130,8 @@ export class BudgetTableComponent implements AfterViewInit {
   }
 
   openChildBudgetDialog(parent: Budget): void {
-    let children: any = this.overviewBudgets.find((budget) => budget.budget.id === parent.id)!?.children;
+    const found = this.overviewBudgets.find((budget) => budget.budget.id === parent.id);
+    let children: any = found?.children ?? [];
     children = children?.map((child) => child.budget);
     this._dialog.open(ChildBudgetsModalComponent, {
       height: 'fit-content',
