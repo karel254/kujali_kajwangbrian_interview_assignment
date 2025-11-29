@@ -106,7 +106,7 @@ export class BudgetTableComponent {
 
   openChildBudgetDialog(parent : Budget): void 
   { 
-    let children: any = this.overviewBudgets.find((budget) => budget.budget.id === parent.id)?.children;
+    let children: any = this.overviewBudgets.find((budget) => budget.budget.id === parent.id)!?.children;
     children = children?.map((child) => child.budget)
     this._dialog.open(ChildBudgetsModalComponent, {
       height: 'fit-content',
@@ -120,8 +120,7 @@ export class BudgetTableComponent {
   }
 
   deleteBudget(budget: Budget) {
-    // TODO: implement deletion workflow (confirmation dialog, service call, refresh list, etc.)
-    console.warn('deleteBudget called for', budget);
+
   }
 
   translateStatus(status: number) {
